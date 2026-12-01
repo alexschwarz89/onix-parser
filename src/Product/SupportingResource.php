@@ -21,6 +21,11 @@ class SupportingResource
     private const TYPE_COPYRIGHT_NOTE = '03';
 
     /**
+     * ContentDateRole "Last updated" (CodeList 155, x429 = 17)
+     */
+    private const CONTENT_DATE_ROLE_LAST_UPDATED = '17';
+
+    /**
      * ResourceContentType
      *
      * @var CodeList
@@ -251,6 +256,39 @@ class SupportingResource
         if ($this->ResourceVersion && $this->ResourceVersion->hasLink()) {
             return $this->ResourceVersion->getResourceLink();
         }
+    }
+
+    /**
+     * Get the content date of the resource version as DateTime.
+     *
+     * Uses the ContentDate with role x429 = 17 ("last updated") inside the
+     * ResourceVersion. This date changes when e.g. a cover image is exchanged
+     * in Cloudinary even if the file name stays the same.
+     *
+     * @param string $role ContentDateRole code (x429), defaults to '17'
+     * @return \DateTimeInterface|null
+     */
+    public function getContentDate(string $role = self::CONTENT_DATE_ROLE_LAST_UPDATED): ?\DateTimeInterface
+    {
+        $resourceVersion = $this->getResourceVersion();
+
+        if ($resourceVersion === null) {
+            return null;
+        }
+
+        $contentDate = $resourceVersion->getContentDateByRole($role);
+
+        if ($contentDate === null || $contentDate->getDate() === null) {
+            return null;
+        }
+
+        foreach ($contentDate->getDate()->getDates() as $date) {
+            if ($date instanceof \DateTimeInterface) {
+                return $date;
+            }
+        }
+
+        return null;
     }
 
     /**

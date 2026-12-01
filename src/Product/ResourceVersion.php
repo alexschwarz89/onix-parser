@@ -22,6 +22,13 @@ class ResourceVersion
     protected $ResourceLink;
 
     /**
+     * ContentDate
+     *
+     * @var array|ContentDate
+     */
+    protected $ContentDate = [];
+
+    /**
      * Set ResourceForm
      *
      * @param CodeList161 $ResourceForm
@@ -70,6 +77,64 @@ class ResourceVersion
     {
     	return $this->ResourceLink !== null;
     }
-    
+
+    /**
+     * Add a new ContentDate
+     *
+     * @param ContentDate $ContentDate
+     * @return void
+     */
+    public function addContentDate(ContentDate $ContentDate)
+    {
+        $this->ContentDate[] = $ContentDate;
+    }
+
+    /**
+     * Remove ContentDate
+     *
+     * @param ContentDate $ContentDate
+     * @return void
+     */
+    public function removeContentDate(ContentDate $ContentDate)
+    {
+    }
+
+    /**
+     * Get ContentDates
+     *
+     * @return array
+     */
+    public function getContentDate()
+    {
+        return $this->ContentDate;
+    }
+
+    /**
+     * Get ContentDates
+     *
+     * @return ContentDate[]
+     */
+    public function getContentDates(): array
+    {
+        return $this->ContentDate;
+    }
+
+    /**
+     * Get the ContentDate for a given ContentDateRole code (x429), e.g. '17' ("last updated")
+     *
+     * @param string $role
+     * @return ContentDate|null
+     */
+    public function getContentDateByRole(string $role): ?ContentDate
+    {
+        foreach ($this->ContentDate as $contentDate) {
+            $dateRole = $contentDate->getContentDateRole();
+            if ($dateRole !== null && $dateRole->getCode() === $role) {
+                return $contentDate;
+            }
+        }
+
+        return null;
+    }
 
 }

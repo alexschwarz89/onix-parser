@@ -150,6 +150,16 @@ class Date
     }
     
     /**
+     * Get the parsed dates
+     *
+     * @return array Array of DateTime objects (or strings for text formats 12/32)
+     */
+    public function getDates(): array
+    {
+        return $this->dates;
+    }
+
+    /**
      * Format the dates with the given date format
      *
      * @param string $dateFormat Date format according to DateTime::format()
